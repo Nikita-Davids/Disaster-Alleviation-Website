@@ -1,0 +1,140 @@
+﻿@model APPRPOE.Models.ApprAllocateInventory
+
+@{
+    ViewData["Title"] = "AddAllocatedInventory";
+}
+
+<style>
+    /* Define styles for the page */
+    /* (W3Schools,2023) */
+
+    /* Center the logo */
+    .logo-container {
+        text-align: center;
+        margin-top: 20px; /* Adjust the margin as needed for vertical positioning */
+    }
+
+    .logo {
+        width: 400px; /* Adjust the width and height as needed for your logo */
+        height: 250px;
+    }
+
+    h1 {
+        text-align: center;
+        color: #BD22B0;
+    }
+
+    h3 {
+        color: #BD22B0;
+    }
+
+    /* Style the button */
+    .btn-link {
+        background-color: #BD22B0; /* Set the background color */
+        color: white; /* Set the text color */
+        border: none; /* Remove border */
+        padding: 10px 20px; /* Adjust padding as needed */
+        text-decoration: none; /* Remove underline */
+        cursor: pointer; /* Add a pointer cursor on hover */
+        font-size: 13px; /* Adjust font size as needed */
+        transition: background-color 0.3s; /* Add a smooth transition effect */
+    }
+
+        /* Add hover effect for buttons */
+        .btn-link:hover {
+            background-color: #FFB703; /* Change background color on hover */
+        }
+
+    /* Style the form with a black border */
+    .form-container {
+        text-align: left; /* Align form elements to the left */
+        border: 2px solid black;
+        padding: 20px;
+        border-radius: 10px;
+        background-color: white;
+    }
+
+        /* Style labels and checkboxes */
+        .form-container label {
+            text-align: left;
+            display: block; /* Ensure labels are on a new line */
+        }
+
+        .form-container .checkbox-group {
+            display: flex;
+            align-items: center;
+        }
+
+            .form-container .checkbox-group label {
+                margin-right: 10px;
+            }
+
+    /* Style error messages */
+    .field-validation-error {
+        color: red;
+    }
+</style>
+
+<body>
+    <!-- Centered logo above the navigation bar -->
+    <!--(Canva,2023)-->
+    <div class="logo-container">
+        <img src="~/images/logoAPPR.png" alt="Logo" class="logo">
+    </div>
+    <br />
+
+    <h1>Allocate A Purchased Good</h1>
+
+    <hr />
+    <div class="container">
+        <!-- Center the form using Bootstrap classes -->
+        <!--(Troeslen & Japikse, 2021)-->
+        <div class="row justify-content-center">
+            <div class="col-md-4 form-container">
+                <form asp-action="AddAllocatedInventory">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <div class="form-group">
+                        <label asp-for="goodsInventory" class="control-label">Select a good from inventory:</label>
+                        <select asp-for="goodsInventory" class="form-control" asp-items=" ViewBag.GoodsInventory">
+                            <option value="">Select a good</option>
+                        </select>
+                        <span asp-validation-for="goodsInventory" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="allocateKg" class="control-label">Enter the amount of kg's you want to allocate:</label>
+                        <input asp-for="allocateKg" class="form-control" type="number" min="1" />
+                        <span asp-validation-for="allocateKg" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="disasters" class="control-label">Select a Disaster:</label>
+                        <select asp-for="disasters" class="form-control">
+                            <option value="">Select a Disaster</option>
+                            @foreach (var disaster in ViewBag.ActiveDisasters)
+                            {
+                                <option value="@disaster">@disaster</option>
+                            }
+                        </select>
+                        <span asp-validation-for="disasters" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <input type="submit" value="Allocate Inventory" class="btn-link" />
+                    </div>
+                    <div style="color: red;">
+                        @ViewBag.Error
+                    </div>
+                </form>
+                <!-- Back button -->
+                <br />
+                <div class="form-group text-center">
+                    <a class="btn-link" asp-controller="AllocateInventory" asp-action="ViewAllocatedInventory">Back to View</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @section Scripts {
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        }
+    }
+</body>

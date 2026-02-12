@@ -1,0 +1,93 @@
+﻿@model APPRPOE.Models.ApprAllocateInventory
+
+@{
+    ViewData["Title"] = "DeleteAllocatedInventory";
+}
+
+<style>
+    /* Define styles for the page */
+    /*(W3Schools,2023) */
+
+    /* Center the content on the page */
+    .content-container {
+        text-align: center;
+        margin: 0 auto;
+        width: 80%; /* Adjust the width as needed */
+    }
+
+    /* Style the table */
+    table {
+        width: 100%;
+    }
+
+    th, td {
+        text-align: left;
+        padding: 5px;
+    }
+
+    /* Style the button */
+    .btn-link {
+        background-color: #BD22B0; /* Set the background color */
+        color: white; /* Set the text color */
+        border: none; /* Remove border */
+        padding: 10px 20px; /* Adjust padding as needed */
+        text-decoration: none; /* Remove underline */
+        cursor: pointer; /* Add a pointer cursor on hover */
+        font-size: 13px; /* Adjust font size as needed */
+        transition: background-color 0.3s; /* Add a smooth transition effect */
+    }
+
+        /* Add hover effect for buttons */
+        .btn-link:hover {
+            background-color: #FFB703; /* Change background color on hover */
+        }
+
+    /* Style the page title */
+    h1 {
+        text-align: center;
+        color: #BD22B0;
+    }
+</style>
+
+<br />
+
+<div class="content-container">
+    <h1>Delete the following Inventory Allocation</h1>
+    <!-- Allows the authorized user to delete an inventory allocation -->
+    <!--(Troeslen & Japikse, 2021)-->
+    <h3>Are you sure you want to delete this?</h3>
+    <div>
+        <hr />
+        <dl class="row">
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.goodsInventory)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.goodsInventory)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.allocateKg)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.allocateKg)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.disasters)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.disasters)
+            </dd>
+        </dl>
+
+        <br /> <!-- Add a line break here -->
+        <!-- Form for deleting the inventory allocation -->
+        <form asp-action="DeleteAllocatedInventory">
+            <input type="hidden" asp-for="allocateinventoryID" />
+            <input type="submit" value="Delete" class="btn btn-danger" />
+        </form>
+
+        <br /> <!-- Add a line break here -->
+        <!-- Back button to return to the inventory allocation view -->
+        <a class="btn-link" asp-controller="AllocateInventory" asp-action="ViewAllocatedInventory">Back to View</a>
+    </div>
+</div>

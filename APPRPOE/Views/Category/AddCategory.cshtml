@@ -1,0 +1,125 @@
+﻿@model APPRPOE.Models.ApprCategory
+
+@{
+    ViewData["Title"] = "AddCategory";
+}
+<style>
+    /*(W3Schools,2023)*/
+    /* Center the logo */
+    .logo-container {
+        text-align: center;
+        margin-top: 20px; /* Adjust the margin as needed for vertical positioning */
+    }
+
+    .logo {
+        width: 400px; /* Adjust the width and height as needed for your logo */
+        height: 250px;
+    }
+
+    h1 {
+        text-align: center;
+        color: #BD22B0;
+    }
+
+    h3 {
+        color: #BD22B0;
+    }
+    /*(W3Schools,2023)*/
+    /* Style the button */
+    .btn-link {
+        background-color: #BD22B0; /* Set the background color */
+        color: white; /* Set the text color */
+        border: none; /* Remove border */
+        padding: 10px 20px; /* Adjust padding as needed */
+        text-decoration: none; /* Remove underline */
+        cursor: pointer; /* Add a pointer cursor on hover */
+        font-size: 13px; /* Adjust font size as needed */
+        transition: background-color 0.3s; /* Add a smooth transition effect */
+    }
+        /*(W3Schools,2023)*/
+        /* Add hover effect */
+        .btn-link:hover {
+            background-color: #FFB703; 
+        }
+
+    /*(W3Schools,2023)*/
+    /* Style the form with a black border */
+    .form-container {
+        text-align: left; /* Align form elements to the left */
+        border: 2px solid black;
+        padding: 20px;
+        border-radius: 10px;
+        background-color: white;
+    }
+        /*(W3Schools,2023)*/
+        /* Style labels and checkboxes */
+        .form-container label {
+            text-align: left;
+            display: block; /* Ensure labels are on a new line */
+        }
+
+        /*(W3Schools,2023)*/
+        .form-container .checkbox-group {
+            display: flex;
+            align-items: center;
+        }
+
+            /*(W3Schools,2023)*/
+            .form-container .checkbox-group label {
+                margin-right: 10px;
+            }
+
+    /* Style error messages */
+    .field-validation-error {
+        color: red;
+    }
+</style>
+
+<body>
+    <!-- Centered logo above the navigation bar -->
+    <div class="logo-container">
+        <img src="~/images/logoAPPR.png" alt="Logo" class="logo">
+    </div>
+    <br />
+
+    <h1>Add Category</h1>
+
+    <hr />
+    <div class="container">
+        <!-- Center the form using Bootstrap classes -->
+        <div class="row justify-content-center">
+            <div class="col-md-8 form-container">
+                <!--Created a form for adding a category-->
+                <!--(Troeslen & Japikse, 2021)-->
+                <form asp-action="AddCategory">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <div class="form-group">
+                        <label asp-for="CategoryNames" class="control-label">Name of Category:</label>
+                        <input asp-for="CategoryNames" class="form-control" />
+                        <span asp-validation-for="CategoryNames" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Username" class="control-label">Username:</label>
+                        <input asp-for="Username" class="form-control" />
+                        <span asp-validation-for="Username" class="text-danger"></span>
+                    </div>
+                   
+                    <!-- Use the btn-link class here to match the color and hover effect -->
+                    <div class="form-group">
+                        <input type="submit" value="Add Category" class="btn-link" />
+                    </div>
+                </form>
+                <!-- Move the Back button here -->
+                <br />
+                <div class="form-group text-center">
+                    <a class="btn-link" asp-controller="Category" asp-action="ViewCategory">Back to View</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+</body>

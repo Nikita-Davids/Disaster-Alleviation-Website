@@ -1,0 +1,161 @@
+﻿@model APPRPOE.Models.ApprInventory
+
+@{
+    ViewData["Title"] = "AddInventory";
+}
+
+<style>
+    /* Define styles for the page */
+    /* (W3Schools,2023) */
+
+    /* Center the logo */
+    .logo-container {
+        text-align: center;
+        margin-top: 20px; /* Adjust the margin as needed for vertical positioning */
+    }
+
+    /* Style the logo image */
+    .logo {
+        width: 400px; /* Adjust the width and height as needed for your logo */
+        height: 250px;
+    }
+
+    /* Style the page title */
+    h1 {
+        text-align: center;
+        color: #BD22B0;
+    }
+
+    h3 {
+        color: #BD22B0;
+    }
+
+    /* Style the button */
+    .btn-link {
+        background-color: #BD22B0; /* Set the background color */
+        color: white; /* Set the text color */
+        border: none; /* Remove border */
+        padding: 10px 20px; /* Adjust padding as needed */
+        text-decoration: none; /* Remove underline */
+        cursor: pointer; /* Add a pointer cursor on hover */
+        font-size: 13px; /* Adjust font size as needed */
+        transition: background-color 0.3s; /* Add a smooth transition effect */
+    }
+
+        /* Add hover effect to buttons */
+        .btn-link:hover {
+            background-color: #FFB703; /* Change background color on hover */
+        }
+
+    /* Style the form with a black border */
+    .form-container {
+        text-align: left; /* Align form elements to the left */
+        border: 2px solid black;
+        padding: 20px;
+        border-radius: 10px;
+        background-color: white;
+    }
+
+        /* Style labels and checkboxes */
+        .form-container label {
+            text-align: left;
+            display: block; /* Ensure labels are on a new line */
+        }
+
+        .form-container .checkbox-group {
+            display: flex;
+            align-items: center;
+        }
+
+            .form-container .checkbox-group label {
+                margin-right: 10px;
+            }
+
+    /* Style error messages */
+    .field-validation-error {
+        color: red;
+    }
+</style>
+
+<body>
+    <!-- Centered logo above the navigation bar -->
+    <div class="logo-container">
+        <img src="~/images/logoAPPR.png" alt="Logo" class="logo">
+    </div>
+    <br />
+
+    <!-- Page title -->
+    <h1>Purchase Goods</h1>
+
+    <hr />
+    <div class="container">
+        <!-- Center the form using Bootstrap classes -->
+        <div class="row justify-content-center">
+            <div class="col-md-3 form-container">
+                <!--Available money balance.-->
+                <p style="color:green;">Available Money: R @ViewBag.availableMonetary</p>
+                <!--(Troeslen & Japikse, 2021)-->
+                <form asp-action="AddInventory">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <div class="form-group">
+                        <!-- Select a good from a list -->
+                        <label asp-for="goodsInventory" class="control-label">Select an item:</label>
+                        <select asp-for="goodsInventory" class="form-control">
+                            <option value="">Select a Good</option>
+                            <option value="Rice">Rice</option>
+                            <option value="Meat">Meat</option>
+                            <option value="Chicken">Chicken</option>
+                            <option value="Maize Meal">Maize Meal</option>
+                            <option value="Potatoes">Potatoes</option>
+                            <option value="Beans">Beans</option>
+                        </select>
+                        <span asp-validation-for="goodsInventory" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <!-- Enter the amount in kilograms (kg) -->
+                        <label asp-for="kg" class="control-label">Select the amount in kilograms (kg):</label>
+                        <input asp-for="kg" class="form-control" />
+                        <span asp-validation-for="kg" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="purchaseAmount" class="control-label">Enter the purchase amount of the item</label>
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text">R</span>
+                            </div>
+                            <input asp-for="purchaseAmount" class="form-control" type="number" min="1" />
+                        </div>
+                        <span asp-validation-for="purchaseAmount" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="date" class="control-label">Date:</label>
+                        <input asp-for="date" class="form-control" />
+                        <span asp-validation-for="date" class="text-danger"></span>
+                    </div>
+                    <div style="color: red;">
+                        @ViewBag.Error
+                    </div>
+
+                    <div class="form-group">
+                        <!-- Submit the form to purchase the item -->
+                        <input type="submit" value="Purchase Item" class="btn-link" />
+                    </div>
+                </form>
+                <!-- Back button to return to the inventory view -->
+                <br />
+                <!--(Troeslen & Japikse, 2021)-->
+                <div class="form-group text-center">
+                    <a class="btn-link" asp-controller="Inventory" asp-action="ViewInventory">Back to View</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Include validation scripts -->
+    @section Scripts {
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        }
+    }
+</body>

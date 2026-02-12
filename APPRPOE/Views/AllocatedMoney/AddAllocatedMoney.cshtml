@@ -1,0 +1,141 @@
+﻿@model APPRPOE.Models.ApprAllocateMoney
+
+@{
+    ViewData["Title"] = "AddAllocatedMoney";
+}
+
+<style>
+    /* Define styles for the page */
+    /*  (W3Schools,2023) */
+
+    /* Center the logo */
+    .logo-container {
+        text-align: center;
+        margin-top: 20px; /* Adjust the margin as needed for vertical positioning */
+    }
+
+    .logo {
+        width: 400px; /* Adjust the width and height as needed for your logo */
+        height: 250px;
+    }
+
+    h1 {
+        text-align: center;
+        color: #BD22B0;
+    }
+
+    h3 {
+        color: #BD22B0;
+    }
+
+    /* Style the button */
+    .btn-link {
+        background-color: #BD22B0; /* Set the background color */
+        color: white; /* Set the text color */
+        border: none; /* Remove border */
+        padding: 10px 20px; /* Adjust padding as needed */
+        text-decoration: none; /* Remove underline */
+        cursor: pointer; /* Add a pointer cursor on hover */
+        font-size: 13px; /* Adjust font size as needed */
+        transition: background-color 0.3s; /* Add a smooth transition effect */
+    }
+
+        /* Add hover effect for buttons */
+        .btn-link:hover {
+            background-color: #FFB703;
+        }
+
+    /* Style the form with a black border */
+      /* (W3Schools,2023) */
+    .form-container {
+        text-align: left; /* Align form elements to the left */
+        border: 2px solid black;
+        padding: 20px;
+        border-radius: 10px;
+        background-color: white;
+    }
+
+        /* Style labels and checkboxes */
+        .form-container label {
+            text-align: left;
+            display: block; /* Ensure labels are on a new line */
+        }
+
+        .form-container .checkbox-group {
+            display: flex;
+            align-items: center;
+        }
+
+            .form-container .checkbox-group label {
+                margin-right: 10px;
+            }
+
+    /* Style error messages */
+    .field-validation-error {
+        color: red;
+    }
+</style>
+
+<body>
+    <!-- Centered logo above the navigation bar -->
+    <!--(Canva,2023)-->
+    <div class="logo-container">
+        <img src="~/images/logoAPPR.png" alt="Logo" class="logo">
+    </div>
+    <br />
+
+    <h1>Allocate money to a specific Disaster</h1>
+
+    <hr />
+
+    <div class="container">
+        <!-- Center the form using Bootstrap classes -->
+        <!--(Troeslen & Japikse, 2021)-->
+        <div class="row justify-content-center">
+            <div class="col-md-3 form-container">
+                <p style="color:green;">Available Money: R @ViewBag.availableMonetary</p>
+                <form asp-action="AddAllocatedMoney">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <div class="form-group">
+                        <label asp-for="disasters" class="control-label">Allocate Money to this disaster:</label>
+                        <select asp-for="disasters" class="form-control">
+                            <option value="">Select a Disaster</option>
+                            @foreach (var disaster in ViewBag.ActiveDisasters)
+                            {
+                                <option value="@disaster">@disaster</option>
+                            }
+                        </select>
+                        <span asp-validation-for="disasters" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="amount" class="control-label">Enter the amount you want to allocate to a disaster:</label>
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text">R</span>
+                            </div>
+                            <input asp-for="amount" class="form-control" type="number" min="1" />
+                        </div>
+                        <span asp-validation-for="amount" class="text-danger"></span>
+                    </div>
+                    <div style="color: red;">
+                        @ViewBag.Error
+                    </div>
+                    <div class="form-group">
+                        <input type="submit" value="Donate" class="btn-link" />
+                    </div>
+                </form>
+                <!-- Move the Back button here -->
+                <br />
+                <div class="form-group text-center">
+                    <a class="btn-link" asp-controller="AllocatedMoney" asp-action="ViewAllocatedMoney">Back to View</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

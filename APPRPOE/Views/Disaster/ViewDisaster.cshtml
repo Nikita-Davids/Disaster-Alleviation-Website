@@ -1,0 +1,230 @@
+﻿@model IEnumerable<APPRPOE.Models.ApprDisaster>
+
+@{
+    ViewData["Title"] = "ViewDisaster";
+}
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+</head>
+<style>
+    /*(W3Schools,2023)*/
+    /* Hiding navbar */
+    .navbar {
+        visibility: hidden;
+    }
+    /*(W3Schools,2023)*/
+    body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        overflow-x: hidden; /* Prevent horizontal overflow */
+    }
+    /*(W3Schools,2023)*/
+    /* Style the navigation menu */
+    .topnav {
+        width: 100%;
+        background-color: #BD22B0;
+        overflow: auto;
+    }
+        /*(W3Schools,2023)*/
+        /* Navigation links */
+        .topnav a {
+            float: left;
+            padding: 10px;
+            color: white;
+            text-decoration: none;
+            font-size: 17px;
+            width: 16.6%; /* Adjusted width to fit all items in one line */
+            text-align: center;
+        }
+
+            /* Add a background color on mouse-over */
+            .topnav a:hover {
+                background-color: #FFB703;
+                padding: 10px;
+            }
+
+            /* Style the current/active link */
+            .topnav a.active {
+                background-color: #04AA6D;
+            }
+    /*(W3Schools,2023)*/
+    /* Adjust the size of the icon using FontAwesome classes */
+    .fa {
+        font-size: 20px;
+        cursor: pointer;
+    }
+
+    /* Center the logo */
+    .logo-container {
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    .logo {
+        width: 400px;
+        height: 250px;
+    }
+
+    h1 {
+        text-align: center;
+        color: #FFB703;
+    }
+
+    h3 {
+        color: #BD22B0;
+    }
+    /*(W3Schools,2023)*/
+    /* Style the button */
+    .btn-link {
+        background-color: #BD22B0;
+        color: white;
+        border: none;
+        padding: 5px 10px;
+        text-decoration: none;
+        cursor: pointer;
+        font-size: 13px;
+    }
+
+        /* Add hover effect */
+        .btn-link:hover {
+            background-color: #FFB703;
+        }
+    /*(W3Schools,2023)*/
+    /* Style the table */
+    table {
+        border-collapse: collapse;
+        width: 100%;
+    }
+
+    th, td {
+        border: 2px solid #FFB703;
+        padding: 8px;
+        text-align: left;
+    }
+
+    th {
+        color: #BD22B0;
+    }
+    /*(W3Schools,2023)*/
+    .logout-button {
+        background-color: #BD22B0;
+        color: white;
+        border: none;
+        padding: 10px;
+        text-decoration: none;
+        cursor: pointer;
+        font-size: 13px;
+        margin-left: 10px;
+    }
+
+        .logout-button:hover {
+            background-color: #FFB703;
+            padding: 10px; /* Adjusted padding to match other tabs */
+        }
+</style>
+<body>
+    <!-- Centered logo above the navigation bar -->
+    <div class="logo-container">
+        <!--( Canva,2023)-->
+        <img src="~/images/logoAPPR.png" alt="Logo" class="logo">
+    </div>
+
+    <div class="text-center">
+        <!-- Navigation bar with links to other pages -->
+        <!--(Troeslen & Japikse, 2021)-->
+        <nav class="topnav" id="myTopnav">
+            <a asp-controller="Admin" asp-action="AdminHome">Home</a>
+            <a asp-controller="Goods" asp-action="ViewGoods">Goods Donations</a>
+            <a asp-controller="Monetary" asp-action="ViewMonetary">Monetary Donations</a>
+            <a asp-controller="Category" asp-action="ViewCategory">Category</a>
+            <a asp-controller="Disaster" asp-action="ViewDisaster">Disaster</a>
+            <a asp-controller="AllocatedMoney" asp-action="ViewAllocatedMoney">Allocate Money</a>
+            <a asp-controller="AllocatedGoods" asp-action="ViewAllocatedGoods">Allocate Goods</a>
+            <a asp-controller="Inventory" asp-action="ViewInventory"> Inventory</a>
+            <a asp-controller="AllocateInventory" asp-action="ViewAllocatedInventory">Allocate Inventory</a>
+            <!-- Logout button with its own icon -->
+            <a asp-controller="Home" asp-action="Index">
+                <span class="fa fa-sign-out"></span>
+            </a>
+        </nav>
+    </div>
+
+    <br />
+    <br />
+
+    <h1> List of Diasters</h1>
+
+    <p>
+        <a class="btn-link" asp-controller="Disaster" asp-action="AddDisaster">Create New Disaster</a>
+    </p>
+    <!--A table to view a list of the added disasters-->
+    <!--(Troeslen & Japikse, 2021)-->
+    <table>
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.StartDate)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.EndDate)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.nameOfDisaster)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Location)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Description)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.status)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.allocatedGoods)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.allocatedMoney)
+                </th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.StartDate)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.EndDate)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.nameOfDisaster)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Location)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Description)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.status)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.allocatedGoods)
+                    </td>
+                    <td>
+                       R @Html.DisplayFor(modelItem => item.allocatedMoney)
+                    </td>
+                    <td>
+                        <a class="btn-link" asp-controller="Disaster" asp-action="UpdateDisaster" asp-route-id="@item.DisasterId">Edit</a> |
+                        <a class="btn-link" asp-controller="Disaster" asp-action="DisasterDetails" asp-route-id="@item.DisasterId">Details</a> |
+                        <a class="btn-link" asp-controller="Disaster" asp-action="DeleteDisaster" asp-route-id="@item.DisasterId">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</body>

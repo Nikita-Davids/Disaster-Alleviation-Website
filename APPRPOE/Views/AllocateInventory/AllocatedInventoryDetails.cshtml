@@ -1,0 +1,66 @@
+﻿@model APPRPOE.Models.ApprAllocateInventory
+
+@{
+    ViewData["Title"] = "AllocatedInventoryDetails";
+}
+
+<style>
+    /* Define styles for the page */
+    /*  (W3Schools,2023) */
+
+    /* Style the page title */
+    h1 {
+        text-align: center;
+        color: #BD22B0;
+    }
+
+    /* Style the button */
+    .btn-link {
+        background-color: #BD22B0; /* Set the background color */
+        color: white; /* Set the text color */
+        border: none; /* Remove border */
+        padding: 10px 20px; /* Adjust padding as needed */
+        text-decoration: none; /* Remove underline */
+        cursor: pointer; /* Add a pointer cursor on hover */
+        font-size: 13px; /* Adjust font size as needed */
+        transition: background-color 0.3s; /* Add a smooth transition effect */
+    }
+
+        /* Add hover effect for buttons */
+        .btn-link:hover {
+            background-color: #FFB703; /* Change background color on hover */
+        }
+</style>
+
+<br />
+
+<h1>Inventory Allocation Details</h1>
+<!-- Allows the authorized user to view details -->
+<!--(Troeslen & Japikse, 2021)-->
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.goodsInventory)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.goodsInventory)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.allocateKg)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.allocateKg)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.disasters)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.disasters)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a class="btn-link" asp-controller="AllocateInventory" asp-action="ViewAllocatedInventory">Back to View</a>
+</div>

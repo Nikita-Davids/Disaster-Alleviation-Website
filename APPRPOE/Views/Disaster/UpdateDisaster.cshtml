@@ -1,0 +1,129 @@
+﻿@model APPRPOE.Models.ApprDisaster
+
+@{
+    ViewData["Title"] = "UpdateDisaster";
+}
+<style>
+
+    /*(W3Schools,2023)*/
+    /* Center the content */
+    .content-container {
+        text-align: center;
+        margin: 0 auto;
+        width: 80%; /* Adjust the width as needed */
+    }
+    /*(W3Schools,2023)*/
+    .btn-link {
+        background-color: #BD22B0; /* Set the background color */
+        color: white; /* Set the text color */
+        border: none; /* Remove border */
+        padding: 10px 20px; /* Adjust padding as needed */
+        text-decoration: none; /* Remove underline */
+        cursor: pointer; /* Add a pointer cursor on hover */
+        font-size: 13px; /* Adjust font size as needed */
+        transition: background-color 0.3s; /* Add a smooth transition effect */
+    }
+        /*(W3Schools,2023)*/
+        /* Add hover effect */
+        .btn-link:hover {
+            background-color: #FFB703; /* Change background color on hover */
+        }
+
+    h1 {
+        text-align: center;
+        color: #BD22B0;
+    }
+    /*(W3Schools,2023)*/
+    .form-container {
+        text-align: left; /* Align form elements to the left */
+        border: 2px solid black;
+        padding: 20px;
+        border-radius: 10px;
+        background-color: white;
+    }
+        /*(W3Schools,2023)*/
+        /* Style labels and checkboxes */
+        .form-container label {
+            text-align: left;
+            display: block; /* Ensure labels are on a new line */
+        }
+        /*(W3Schools,2023)*/
+        .form-container .checkbox-group {
+            display: flex;
+            align-items: center;
+        }
+
+            .form-container .checkbox-group label {
+                margin-right: 10px;
+            }
+
+    /* Style error messages */
+    .field-validation-error {
+        color: red;
+    }
+</style>
+
+<br />
+
+<div class="content-container">
+    <h1>Update Disaster </h1>
+
+    <hr />
+    <div class="row justify-content-center">
+        <!-- Center the form -->
+        <div class="col-md-4 form-container">
+
+            <!--A form to update a disaster-->
+            <!--(Troeslen & Japikse, 2021)-->
+            <form asp-action="UpdateDisaster">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input type="hidden" asp-for="DisasterId" />
+                <div class="form-group">
+                    <label asp-for="StartDate" class="control-label">Start Date of Disaster:</label>
+                    <input asp-for="StartDate" class="form-control" />
+                    <span asp-validation-for="StartDate" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="EndDate" class="control-label">End Date of Disaster:</label>
+                    <input asp-for="EndDate" class="form-control" />
+                    <span asp-validation-for="EndDate" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="nameOfDisaster" class="control-label">Name of Disaster:</label>
+                    <input asp-for="nameOfDisaster" class="form-control" />
+                    <span asp-validation-for="nameOfDisaster" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Location" class="control-label">Location of Disaster:</label>
+                    <input asp-for="Location" class="form-control" />
+                    <span asp-validation-for="Location" class="text-danger"></span>
+                </div>
+              
+                <div class="form-group">
+                    <label asp-for="Description" class="control-label">Description of Disaster:</label>
+                    <input asp-for="Description" class="form-control" />
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="status" class="control-label">Status:</label>
+                    <input asp-for="status" class="form-control" />
+                    <span asp-validation-for="status" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <input type="submit" value="Save" class="btn-link" />
+                </div>
+                <!-- Move the Back button here -->
+                <br />
+                <div class="form-group text-center">
+                    <a class="btn-link" asp-controller="Disaster" asp-action="ViewDisaster">Back to View</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

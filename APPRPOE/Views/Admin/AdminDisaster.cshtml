@@ -1,0 +1,83 @@
+﻿@{
+    ViewData["Title"] = "AdminDisaster";
+}
+
+ 
+
+<style>
+    /*(W3Schools,2023)*/
+    /*Hiding navbar*/
+    .navbar {
+        visibility: hidden;
+    }
+    /*Hiding footer*/
+    footer {
+        visibility: hidden;
+    }
+
+ 
+
+    body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+
+    /*(W3Schools,2023)*/
+    /* Style the navigation menu */
+    .topnav {
+        width: 100%;
+        background-color: #555;
+        overflow: auto;
+    }
+
+
+        /*(W3Schools,2023)*/
+        /* Navigation links */
+        .topnav a {
+            float: left;
+            padding: 12px;
+            color: white;
+            text-decoration: none;
+            font-size: 17px;
+            width: 20%; /* Four equal-width links. If you have two links, use 50%, and 33.33% for three links, etc.. */
+            text-align: center; /* If you want the text to be centered */
+        }
+
+ 
+
+            /* Add a background color on mouse-over */
+            .topnav a:hover {
+                background-color: #000;
+            }
+
+
+            /*(W3Schools,2023)*/
+            /* Style the current/active link */
+            .topnav a.active {
+                background-color: #04AA6D;
+            }
+</style>
+
+ 
+<!--(Troeslen & Japikse, 2021)-->
+<!-- Navigation bar with links to other pages -->
+<nav class="topnav" id="myTopnav">
+<a asp-controller="Admin" asp-action="AdminHome">Home</a>
+<a asp-controller="Goods" asp-action="ViewGoods">Goods Donations</a>
+<a asp-controller="Monetary" asp-action="ViewMonetary">Monetary Donations</a>
+<a asp-controller="Category" asp-action="ViewCategory">Category</a>
+<a asp-controller="Disaster" asp-action="ViewDisaster">Disaster</a>
+</nav>
+
+
+
+ 
+
+<br />
+<br />
+
+<!-- heading-->
+<!--(W3Schools,2023)-->
+
+<h1>Admin Disaster</h1>

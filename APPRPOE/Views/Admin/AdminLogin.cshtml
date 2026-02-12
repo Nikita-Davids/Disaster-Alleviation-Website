@@ -1,0 +1,155 @@
+﻿@model APPRPOE.Models.ApprAdmin
+
+@{
+    ViewData["Title"] = "AdminLogin";
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        /*(W3Schools,2023)*/
+        /* Hiding navbar */
+        .navbar {
+            visibility: hidden;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+           
+        }
+        /*(W3Schools,2023)*/
+        /* Style the navigation menu */
+        .topnav {
+            width: 100%;
+            background-color: #BD22B0;
+            overflow: auto;
+        }
+            /*(W3Schools,2023)*/
+        /* Navigation links */
+        .topnav a {
+            float: left;
+            padding: 12px;
+            color: white;
+            text-decoration: none;
+            font-size: 17px;
+            width: 20%;
+            text-align: center;
+        }
+
+        /* Add a background color on mouse-over */
+        .topnav a:hover {
+            background-color: #FFB703;
+        }
+
+        /* Style the current/active link */
+        .topnav a.active {
+            background-color: #04AA6D;
+        }
+        /*(W3Schools,2023)*/
+        /* Adjust the size of the icon using FontAwesome classes */
+        .dropbtn .fa-user {
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Center the logo */
+        .logo-container {
+            text-align: center;
+        }
+
+        .logo {
+            width: 400px;
+            height: 250px;
+        }
+
+        h2 {
+            color: #FFB703;
+            text-align: center;
+        }
+        /*(W3Schools,2023)*/
+        /* Give the form a specific width */
+        .form {
+            width: 320px;
+            border: 2px solid #000;
+            border-radius: 10px !important;
+            overflow: hidden;
+            padding: 1.5rem;
+            background-color: #fff;
+            padding: 20px 30px;
+        }
+        /*(W3Schools,2023)*/
+        /* Center the form horizontally within the form-container */
+        .form-container {
+            display: flex;
+            justify-content: center;
+        }
+          .btn {
+        padding: 0.75rem;
+        display: block;
+        text-decoration: none;
+        background-color: #BD22B0;
+        color: black;
+        text-align: center;
+        border-radius: 0.25rem;
+        cursor: pointer;
+        transition: 0.3s
+    }
+
+   .btn:hover {
+            background-color: #FFB703; /* Change the hover color to #FFB703 */
+            box-shadow: none; /* Remove the box shadow on hover */
+        }
+    
+    </style>
+</head>
+<body>
+<!--(W3Schools,2023)-->
+<!-- Centered logo above the navigation bar -->
+<div class="logo-container">
+<!--( Canva,2023)-->
+    <img src="~/images/logoAPPR.png" alt="Logo" class="logo">
+</div>
+
+<h2>Admin Login</h2>
+<!--Login form created that includes error handling-->
+<hr />
+    <!--(W3Schools,2023)-->
+<div class="form-container">
+        <!--(Troeslen & Japikse, 2021)-->
+    <div class="row">
+        <div class="col-md-4">
+             <form asp-action="AdminLogin" class="form">
+                <a style="color:red"> @ViewBag.Error</a>
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="form-group">
+                    <label asp-for="Username" class="control-label"></label>
+                    <input asp-for="Username" class="form-control" />
+                    <span asp-validation-for="Username" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Password" class="control-label"></label>
+                    <input asp-for="Password" class="form-control" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+            <div class="form-group">
+                <input type="submit" value="Login" class="btn btn-primary" />
+                </div>
+                <div>
+                <br />
+                        <p><a asp-controller="Home" asp-action="Index" class="btn">Back to Home</a></p>
+            </div>
+            </form>
+             
+        </div>
+     </div>
+      </div>
+
+
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+</body>
+</html>

@@ -1,0 +1,93 @@
+﻿@model APPRPOE.Models.ApprDisaster
+
+@{
+    ViewData["Title"] = "DisasterDetails";
+}
+<style>
+
+    /*(W3Schools,2023)*/
+    h1 {
+        text-align: center;
+        color: #BD22B0;
+    }
+    /*(W3Schools,2023)*/
+    .btn-link {
+        background-color: #BD22B0; /* Set the background color */
+        color: white; /* Set the text color */
+        border: none; /* Remove border */
+        padding: 10px 20px; /* Adjust padding as needed */
+        text-decoration: none; /* Remove underline */
+        cursor: pointer; /* Add a pointer cursor on hover */
+        font-size: 13px; /* Adjust font size as needed */
+        transition: background-color 0.3s; /* Add a smooth transition effect */
+    }
+        /*(W3Schools,2023)*/
+        /* Add hover effect */
+        .btn-link:hover {
+            background-color: #FFB703; /* Change background color on hover */
+        }
+</style>
+<br />
+
+
+<h1>Disaster Details</h1>
+
+<div>
+    <!--Allows the authorised user to view details-->
+    <!--(Troeslen & Japikse, 2021)-->
+
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">
+            <strong>Start Date of Disaster:</strong>
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.StartDate)
+        </dd>
+        <dt class="col-sm-3">
+            <strong>End Date of Diaster:</strong>
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.EndDate)
+        </dd>
+        <dt class="col-sm-3">
+            <strong>Name Of Disaster:</strong>
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.nameOfDisaster)
+        </dd>
+        <dt class="col-sm-3">
+            <strong>Location:</strong>
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Location)
+        <dt class="col-sm-3">
+            <strong>Description of Disaster:</strong>
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Description)
+        </dd>
+        <dt class="col-sm-3">
+            <strong>Status Of Disaster:</strong>
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.status)
+        </dd>
+        <dt class="col-sm-3">
+            <strong>Allocated Goods:</strong>
+        </dt>
+        <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.allocatedGoods)
+        </dd>
+        <dt class="col-sm-3">
+            <strong>Allocated Money:</strong>
+        </dt>
+        <dd class="col-sm-9">
+               R @Html.DisplayFor(model => model.allocatedMoney)
+        </dd>
+    </dl>
+
+</div>
+<div>
+    <a class="btn-link" asp-controller="Disaster" asp-action="ViewDisaster">Back to View</a>
+</div>

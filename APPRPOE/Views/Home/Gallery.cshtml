@@ -1,0 +1,209 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        /*(W3Schools,2023)*/
+        /* Hiding navbar */
+        .navbar {
+            visibility: hidden;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        /*(W3Schools,2023)*/
+        /* Style the navigation menu */
+        .topnav {
+            width: 100%;
+            background-color: #BD22B0;
+            overflow: auto;
+        }
+            /*(W3Schools,2023)*/
+        /* Navigation links */
+        
+        /*(W3Schools,2023)*/
+        /* Navigation links */
+        .topnav a {
+            float: left;
+            padding: 10px;
+            color: white;
+            text-decoration: none;
+            font-size: 17px;
+            width: 16.60%; /* Four equal-width links. If you have two links, use 50%, and 33.33% for three links, etc.. */
+            text-align: center; /* If you want the text to be centered */
+        }
+
+            /* Add a background color on mouse-over */
+            .topnav a:hover {
+                background-color: #FFB703;
+                padding: 11px;
+            }
+
+         /*(W3Schools,2023)*/
+        /* Style the current/active link */
+        .topnav a.active {
+            background-color: #04AA6D;
+        }
+
+        /* Adjust the size of the icon using FontAwesome classes */
+        .dropbtn .fa-user {
+            font-size: 24px; /* Adjust the size as needed */
+            cursor: pointer; /* Add cursor pointer to indicate it's clickable */
+        }
+        /*(W3Schools,2023)*/
+        /* Center the logo */
+        .logo-container {
+            text-align: center;
+            margin-top: 20px; /* Adjust the margin as needed for vertical positioning */
+        }
+
+        .logo {
+            width: 400px; /* Adjust the width and height as needed for your logo */
+            height: 250px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #FFB703;
+        }
+
+        h3 {
+            color: #BD22B0;
+        }
+        /*(W3Schools,2023)*/
+        /* Add a class to style the "Admin" text */
+        .admin-text {
+            display: none; /* Initially hide the text */
+            position: absolute;
+            top: 5px; /* Adjust the positioning as needed */
+            left: 90%;
+            transform: translateX(-50%);
+            background-color: #BD22B0;
+            color: white;
+            padding: 10px;
+            border-radius: 3px;
+            font-size: 15px;
+            text-align: right;
+            z-index: 1; /* Ensure the text appears above the icon */
+        }
+
+        /* Show the "Admin" text on hover */
+        .dropbtn:hover .admin-text {
+            display: block;
+            padding: 12px;
+        }
+        /*(W3Schools,2023)*/
+        /* Updated grid layout for images */
+        .image-container {
+            display: flex;
+            flex-wrap: wrap; /* Allow images to wrap to the next line */
+            justify-content: space-between;
+        }
+        /*(W3Schools,2023)*/
+        .image {
+            flex: 0 0 calc(33.33% - 10px); /* Adjust the width for 3 images in a row with some spacing */
+            margin: 5px; /* Add spacing between images */
+        }
+
+        .image img {
+            width: 100%;
+            height: 300px; /* Fixed height for all images */
+            object-fit: cover; /* Ensure the aspect ratio is maintained while filling the container */
+        }
+          /* Center the Facebook and Email logos */
+        .center {
+            display: flex;
+            justify-content: center;
+        }
+
+        .column {
+            text-align: center;
+        }
+
+        /* Reduce spacing around icons */
+        .column img {
+            width: 5%;
+            margin: 0; /* Remove any margin */
+        }
+         footer {
+            background-color: #FFB703;
+            color: black;
+            padding: 5px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<!-- Centered logo above the navigation bar -->
+    <!--( Canva,2023)-->
+<div class="logo-container">
+    <img src="~/images/logoAPPR.png" alt="Logo" class="logo">
+</div>
+
+<div class="text-center">
+    <!-- Navigation bar with links to other pages -->
+    <nav class="topnav" id="myTopnav">
+        <a asp-controller="Home" asp-action="Index">Home</a>
+        <a asp-controller="Home" asp-action="AboutUs">About Us</a>
+        <a asp-controller="Home" asp-action="Gallery">Gallery</a>
+            <a asp-controller="Home" asp-action="MoreInfo">More Info</a>
+        <a asp-controller="Home" asp-action="ContactUs">Contact Us</a>
+
+        <div class="dropdown">
+            <!-- Make the icon a link to the registration page with hover effect -->
+                <a asp-controller="Admin" asp-action="AdminLogin" class="dropbtn">
+                <i class="fas fa-user" style="color: white;">
+                    <span class="admin-text">Admin</span>
+                </i>
+            </a>
+        </div>
+    </nav>
+</div>
+<br />
+
+<h1><u><b>Gallery</b></u></h1>
+<div class="image-container">
+        <!--(Troeslen & Japikse, 2021)-->
+    <div class="image">
+        <img src="~/images/Image2G.jpg" alt="Image2G" /><!--(Lisa,2021)-->
+    </div>
+        <div class="image">
+            <img src="~/images/Image3G.jpeg" alt="Image3G" /><!--(Lei,2020)-->
+        </div>
+        <div class="image">
+            <img src="~/images/Image4G.jpg" alt="Image4G" /><!--(Disaster Rally,2023)-->
+        </div>
+        <div class="image">
+            <img src="~/images/Image5G.webp" alt="Image5G" /><!--(Roos,2023)-->
+        </div>
+        <div class="image">
+            <img src="~/images/Image6G.jpg" alt="Image6G" /><!--(Mottershead,2016)-->
+            </div>
+            <div class="image">
+            <img src="~/images/Image7G.jpg" alt="Image7G" /><!--(HRK News Bureau,2019)-->
+            </div>
+        <div class="image">
+            <img src="~/images/Image8G.jpg" alt="Image8G" /><!--(Lasku Group,2013)-->
+        </div>
+        <div class="image">
+            <img src="~/images/Image9G.jpg" alt="Image9G" /><!--(Lasku Group,2013)-->
+        </div>
+        <div class="image">
+            <img src="~/images/Image10G.jpg" alt="Image10G" /><!--(RE:ACT Disaster Response.2022)-->
+        </div>
+        </div>
+
+
+<br/>
+
+ <footer>
+       
+        <p style="text-align: center">2023, DAF. All rights reserved.</p>
+
+    </footer>
+
+</body>
+</html>

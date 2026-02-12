@@ -1,0 +1,110 @@
+﻿@model APPRPOE.Models.ApprCategory
+
+@{
+    ViewData["Title"] = "UpdateCategory";
+}
+<style>
+
+    /*(W3Schools,2023)*/
+    /* Center the content */
+    .content-container {
+        text-align: center;
+        margin: 0 auto;
+        width: 80%; /* Adjust the width as needed */
+    }
+    /*(W3Schools,2023)*/
+    .btn-link {
+        background-color: #BD22B0; /* Set the background color */
+        color: white; /* Set the text color */
+        border: none; /* Remove border */
+        padding: 10px 20px; /* Adjust padding as needed */
+        text-decoration: none; /* Remove underline */
+        cursor: pointer; /* Add a pointer cursor on hover */
+        font-size: 13px; /* Adjust font size as needed */
+        transition: background-color 0.3s; /* Add a smooth transition effect */
+    }
+        /*(W3Schools,2023)*/
+        /* Add hover effect */
+        .btn-link:hover {
+            background-color: #FFB703; /* Change background color on hover */
+        }
+
+    h1 {
+        text-align: center;
+        color: #BD22B0;
+    }
+    /*(W3Schools,2023)*/
+    .form-container {
+        text-align: left; /* Align form elements to the left */
+        border: 2px solid black;
+        padding: 20px;
+        border-radius: 10px;
+        background-color: white;
+    }
+        /*(W3Schools,2023)*/
+        /* Style labels and checkboxes */
+        .form-container label {
+            text-align: left;
+            display: block; /* Ensure labels are on a new line */
+        }
+
+        .form-container .checkbox-group {
+            display: flex;
+            align-items: center;
+        }
+
+            .form-container .checkbox-group label {
+                margin-right: 10px;
+            }
+
+    /* Style error messages */
+    .field-validation-error {
+        color: red;
+    }
+</style>
+
+<br />
+
+
+
+
+<h1>Update Category</h1>
+<!--A form to update a category-->
+<!--(Troeslen & Japikse, 2021)-->
+
+    <div class="content-container">
+        <hr />
+        <div class="row justify-content-center">
+            <!-- Center the form -->
+        <!--(W3Schools,2023)-->
+            <div class="col-md-4 form-container">
+        <form asp-action="UpdateCategory">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="CategoriesId" />
+            <div class="form-group">
+                <label asp-for="CategoryNames" class="control-label">Category Name:</label>
+                <input asp-for="CategoryNames" class="form-control" />
+                <span asp-validation-for="CategoryNames" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Username" class="control-label"></label>
+                <input asp-for="Username" class="form-control" />
+                <span asp-validation-for="Username" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn-link" />
+            </div>
+                <br />
+                <div class="form-group text-center">
+                    <a class="btn-link" asp-controller="Category" asp-action="ViewCategory">Back to View</a>
+                </div>
+        </form>
+    </div>
+</div>
+
+
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

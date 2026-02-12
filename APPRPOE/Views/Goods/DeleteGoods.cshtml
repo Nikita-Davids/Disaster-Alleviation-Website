@@ -1,0 +1,126 @@
+﻿@model APPRPOE.Models.ApprGoodsDonation
+
+@{
+    ViewData["Title"] = "DeleteGoods";
+}
+
+<style>
+
+    /*(W3Schools,2023)*/
+    /* Center the content */
+    .content-container {
+        text-align: center;
+        margin: 0 auto;
+        width: 80%; /* Adjust the width as needed */
+    }
+    /*(W3Schools,2023)*/
+    /* Style the table */
+    table {
+        width: 100%;
+    }
+
+    th, td {
+        text-align: left;
+        padding: 5px;
+    }
+
+    .btn-link {
+        background-color: #BD22B0; /* Set the background color */
+        color: white; /* Set the text color */
+        border: none; /* Remove border */
+        padding: 10px 20px; /* Adjust padding as needed */
+        text-decoration: none; /* Remove underline */
+        cursor: pointer; /* Add a pointer cursor on hover */
+        font-size: 13px; /* Adjust font size as needed */
+        transition: background-color 0.3s; /* Add a smooth transition effect */
+    }
+
+        /* Add hover effect */
+        .btn-link:hover {
+            background-color: #FFB703; /* Change background color on hover */
+        }
+
+    h1 {
+        text-align: center;
+        color: #BD22B0;
+    }
+</style>
+<br />
+
+<div class="content-container">
+    <h1>Delete the following Good donation</h1>
+    <!-- Allows authorised user to delete a good donation-->
+
+    <h3>Are you sure you want to delete this?</h3>
+    <div>
+        <hr />
+        <!--(Troeslen & Japikse, 2021)-->
+        <table>
+            <tr>
+                <th>
+                    Full Name:
+                </th>
+                <td>
+                    @Html.DisplayFor(model => model.FullName)
+                </td>
+            </tr>
+            <tr>
+                <th>
+                    Date:
+                </th>
+                <td>
+                    @Html.DisplayFor(model => model.Date)
+                </td>
+            </tr>
+            <tr>
+                <th>
+                    Name of Good:
+                </th>
+                <td>
+                    @Html.DisplayFor(model => model.nameOfGoods)
+                </td>
+            </tr>
+            <tr>
+                <th>
+                    Number of Items Donated:
+                </th>
+                <td>
+                    @Html.DisplayFor(model => model.NumberOfItems)
+                </td>
+            </tr>
+            <tr>
+                <th>
+                    Category of Donated Items:
+                </th>
+                <td>
+                    @Html.DisplayFor(model => model.Category)
+                </td>
+            </tr>
+            <tr>
+                <th>
+                    Description of Donated Items:
+                </th>
+                <td>
+                    @Html.DisplayFor(model => model.Description)
+                </td>
+            </tr>
+            <tr>
+                <th>
+                    Username:
+                </th>
+                <td>
+                    @Html.DisplayFor(model => model.Username)
+                </td>
+            </tr>
+        </table>
+
+        <br /> <!-- Add a line break here -->
+        <form asp-action="DeleteGoods">
+            <input type="hidden" asp-for="GoodsId" />
+            <input type="submit" value="Delete" class="btn btn-danger" />
+        </form>
+
+        <br /> <!-- Add a line break here -->
+        <a class="btn-link" asp-controller="Goods" asp-action="ViewGoods">Back to View</a>
+    </div>
+</div>

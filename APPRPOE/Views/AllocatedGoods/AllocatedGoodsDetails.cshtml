@@ -1,0 +1,71 @@
+﻿@model APPRPOE.Models.ApprAllocateGoods
+
+@{
+    ViewData["Title"] = "AllocatedGoodsDetails";
+}
+
+<style>
+    /* Define styles for the page */
+    /* Reference: W3Schools (2023) */
+
+    /* Style for the main heading */
+    h1 {
+        text-align: center;
+        color: #BD22B0;
+    }
+
+    /* Style for buttons */
+    .btn-link {
+        background-color: #BD22B0; /* Set the background color */
+        color: white; /* Set the text color */
+        border: none; /* Remove border */
+        padding: 10px 20px; /* Adjust padding as needed */
+        text-decoration: none; /* Remove underline */
+        cursor: pointer; /* Add a pointer cursor on hover */
+        font-size: 13px; /* Adjust font size as needed */
+        transition: background-color 0.3s; /* Add a smooth transition effect */
+    }
+
+        /* Add hover effect for buttons */
+        .btn-link:hover {
+            background-color: #FFB703; /* Change background color on hover */
+        }
+</style>
+<br />
+
+<h1>Allocate Goods Details</h1>
+<!-- Allows the authorized user to view details -->
+
+<div>
+    <hr />
+    <dl class="row">
+        <!-- Display disaster information -->
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.disasters)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.disasters)
+        </dd>
+
+        <!-- Display goods information -->
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.goods)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.goods)
+        </dd>
+
+        <!-- Display number of goods information -->
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.numberOfGoods)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.numberOfGoods)
+        </dd>
+    </dl>
+</div>
+
+<div>
+    <!-- Link to navigate back to the main view -->
+    <a class="btn-link" asp-controller="AllocatedGoods" asp-action="ViewAllocatedGoods">Back to View</a>
+</div>

@@ -1,0 +1,174 @@
+﻿@model APPRPOE.Models.ApprGoodsDonation
+
+@{
+    ViewData["Title"] = "AddGoods";
+}
+<style>
+    /*(W3Schools,2023)*/
+    /* Center the logo */
+    .logo-container {
+        text-align: center;
+        margin-top: 20px; /* Adjust the margin as needed for vertical positioning */
+    }
+
+    .logo {
+        width: 400px; /* Adjust the width and height as needed for your logo */
+        height: 250px;
+    }
+
+    h1 {
+        text-align: center;
+        color: #BD22B0;
+    }
+
+    h3 {
+        color: #BD22B0;
+    }
+    /*(W3Schools,2023)*/
+    /* Style the button */
+    .btn-link {
+        background-color: #BD22B0; /* Set the background color */
+        color: white; /* Set the text color */
+        border: none; /* Remove border */
+        padding: 10px 20px; /* Adjust padding as needed */
+        text-decoration: none; /* Remove underline */
+        cursor: pointer; /* Add a pointer cursor on hover */
+        font-size: 13px; /* Adjust font size as needed */
+        transition: background-color 0.3s; /* Add a smooth transition effect */
+    }
+        /*(W3Schools,2023)*/
+        /* Add hover effect */
+        .btn-link:hover {
+            background-color: #FFB703; /* Change background color on hover */
+        }
+    /*(W3Schools,2023)*/
+    /* Style the form with a black border */
+    .form-container {
+        text-align: left; /* Align form elements to the left */
+        border: 2px solid black;
+        padding: 20px;
+        border-radius: 10px;
+        background-color: white;
+    }
+        /*(W3Schools,2023)*/
+        /* Style labels and checkboxes */
+        .form-container label {
+            text-align: left;
+            display: block; /* Ensure labels are on a new line */
+        }
+
+        .form-container .checkbox-group {
+            display: flex;
+            align-items: center;
+        }
+
+            .form-container .checkbox-group label {
+                margin-right: 10px;
+            }
+
+    /* Style error messages */
+    .field-validation-error {
+        color: red;
+    }
+</style>
+
+<body>
+    <!-- Centered logo above the navigation bar -->
+    <!--( Canva,2023)-->
+    <div class="logo-container">
+        <img src="~/images/logoAPPR.png" alt="Logo" class="logo">
+    </div>
+    <br />
+
+    <h1>Add Good Donation</h1>
+
+    <hr />
+    <div class="container">
+        <!-- Center the form using Bootstrap classes -->
+        <!--(Troeslen & Japikse, 2021)-->
+        <div class="row justify-content-center">
+            <div class="col-md-8 form-container">
+                <form asp-action="AddGoods">
+                    <!--Created a form for adding a disaster-->
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <div class="form-group">
+                        <label asp-for="FullName" class="control-label">Full Name:</label>
+                        <input asp-for="FullName" class="form-control" />
+                        <span asp-validation-for="FullName" class="text-danger"></span>
+                    </div>
+                    <div class="form-group checkbox-group">
+                        <label class="control-label">Anonymous Donation</label>
+                        <input type="checkbox" id="anonymousCheckbox" />
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Date" class="control-label">Date:</label>
+                        <input asp-for="Date" class="form-control" />
+                        <span asp-validation-for="Date" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="nameOfGoods" class="control-label">Name of good's being donated:</label>
+                        <input asp-for="nameOfGoods" class="form-control" />
+                        <span asp-validation-for="nameOfGoods" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="NumberOfItems" class="control-label">Number of good items donated:</label>
+                        <input asp-for="NumberOfItems" class="form-control" type="number" min="1" />
+                        <span asp-validation-for="NumberOfItems" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Category" class="control-label">Category of Donated Items:</label>
+                        <select asp-for="Category" class="form-control" asp-items="ViewBag.Categories">
+                            <option value="">Select a category</option>
+                        </select>
+                        <span asp-validation-for="Category" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Description" class="control-label">Description of donated good's:</label>
+                        <input asp-for="Description" class="form-control" />
+                        <span asp-validation-for="Description" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Username" class="control-label">Username:</label>
+                        <input asp-for="Username" class="form-control" />
+                        <span asp-validation-for="Username" class="text-danger"></span>
+                    </div>
+                    <!-- Use the btn-link class here to match the color and hover effect -->
+                    <div class="form-group">
+                        <input type="submit" value="Add Good Donation" class="btn-link" />
+                    </div>
+                </form>
+                <!-- Move the Back button here -->
+                <br />
+                <div class="form-group text-center">
+                    <a class="btn-link" asp-controller="Goods" asp-action="ViewGoods">Back to View</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--(Troeslen & Japikse, 2021)-->
+    @section scripts {
+        <script>
+            $(document).ready(function () {
+                // This function runs when the document is ready
+
+                // Hide/show the FullName input based on checkbox state
+                $('#anonymousCheckbox').change(function () {
+                    // This function runs when the checkbox state changes
+
+                    if ($(this).is(':checked')) {
+                        // If the checkbox is checked (selected)
+                        $('#FullName').val('Anonymous'); // Set the value of the FullName input to "Anonymous"
+                        $('#FullName').prop('readonly', true); // Make the FullName input read-only
+                    } else {
+                        // If the checkbox is unchecked (not selected)
+                        $('#FullName').val(''); // Clear the value of the FullName input
+                        $('#FullName').prop('readonly', false); // Make the FullName input editable
+                    }
+                });
+            });
+        </script>
+    }
+
+    
+</body>

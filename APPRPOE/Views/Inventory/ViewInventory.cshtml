@@ -1,0 +1,203 @@
+﻿@model IEnumerable<APPRPOE.Models.ApprInventory>
+
+@{
+    ViewData["Title"] = "ViewInventory";
+}
+
+<!-- Include external Font Awesome stylesheet -->
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+
+<style>
+    /* Define styles for the page */
+    /*  (W3Schools,2023) */
+
+    /* Hide the default navbar */
+    .navbar {
+        visibility: hidden;
+    }
+
+    /* Set overall body styles */
+    body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        overflow-x: hidden; /* Prevent horizontal overflow */
+    }
+
+    h1 {
+        text-align: center;
+        color: #FFB703;
+    }
+
+
+    /* Style the navigation menu */
+    .topnav {
+        width: 100%;
+        background-color: #BD22B0;
+        overflow: auto;
+    }
+
+        /* Style navigation links */
+        .topnav a {
+            float: left;
+            padding: 10px;
+            color: white;
+            text-decoration: none;
+            font-size: 17px;
+            width: 16.6%; /* Adjusted width to fit all items in one line */
+            text-align: center;
+        }
+
+            /* Add hover effect to navigation links */
+            .topnav a:hover {
+                background-color: #FFB703;
+                padding: 10px;
+            }
+
+            /* Style the current/active link */
+            .topnav a.active {
+                background-color: #04AA6D;
+            }
+
+    /* Adjust the size of the Font Awesome icons */
+    .fa {
+        font-size: 20px;
+        cursor: pointer;
+    }
+
+    /* Center the logo */
+    .logo-container {
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    /* Style the logo */
+    .logo {
+        width: 400px;
+        height: 250px;
+    }
+
+    /* Style the button */
+    .btn-link {
+        background-color: #BD22B0;
+        color: white;
+        border: none;
+        padding: 5px 10px;
+        text-decoration: none;
+        cursor: pointer;
+        font-size: 13px;
+    }
+
+        /* Add hover effect to buttons */
+        .btn-link:hover {
+            background-color: #FFB703;
+        }
+
+    /* Style the table */
+    table {
+        border-collapse: collapse;
+        width: 100%;
+        border: 2px solid #FFB703; /* Set border color to yellow for the entire table */
+    }
+
+    th, td {
+        border: 2px solid #FFB703; /* Set border color to yellow for table cells */
+        padding: 8px;
+        text-align: left;
+    }
+
+    /* Style the table header */
+    th {
+        color: #BD22B0;
+    }
+
+    /* Style the logout button */
+    .logout-button {
+        background-color: #BD22B0;
+        color: white;
+        border: none;
+        padding: 10px;
+        text-decoration: none;
+        cursor: pointer;
+        font-size: 13px;
+        margin-left: 10px;
+    }
+
+        /* Add hover effect to the logout button */
+        .logout-button:hover {
+            background-color: #FFB703;
+            padding: 10px; /* Adjusted padding to match other tabs */
+        }
+</style>
+
+<body>
+    <!-- Centered logo above the navigation bar -->
+    <!--( Canva,2023)-->
+    <div class="logo-container">
+        <img src="~/images/logoAPPR.png" alt="Logo" class="logo">
+    </div>
+    <!--(Troeslen & Japikse, 2021)-->
+
+    <div class="text-center">
+        <!-- Navigation bar with links to other pages -->
+        <nav class="topnav" id="myTopnav">
+            <a asp-controller="Admin" asp-action="AdminHome">Home</a>
+            <a asp-controller="Goods" asp-action="ViewGoods">Goods Donations</a>
+            <a asp-controller="Monetary" asp-action="ViewMonetary">Monetary Donations</a>
+            <a asp-controller="Category" asp-action="ViewCategory">Category</a>
+            <a asp-controller="Disaster" asp-action="ViewDisaster">Disaster</a>
+            <a asp-controller="AllocatedMoney" asp-action="ViewAllocatedMoney">Allocate Money</a>
+            <a asp-controller="AllocatedGoods" asp-action="ViewAllocatedGoods">Allocate Goods</a>
+            <a asp-controller="Inventory" asp-action="ViewInventory">Inventory History</a>
+            <a asp-controller="AllocateInventory" asp-action="ViewAllocatedInventory">Allocate Inventory</a>
+            <!-- Logout button with its own icon -->
+            <a asp-controller="Home" asp-action="Index">
+                <span class="fa fa-sign-out"></span>
+            </a>
+        </nav>
+    </div>
+
+    <br />
+    <br />
+
+    <!-- Page title -->
+    <h1>History of invetory purchases</h1>
+
+    <!-- Button to add inventory purchases -->
+    <!--(Troeslen & Japikse, 2021)-->
+    <!--Available money balance.-->
+    <p>
+        <a class="btn-link" asp-controller="Inventory" asp-action="AddInventory">Purchase Goods</a>
+    <p style="color:green;">Available Money: R @ViewBag.availableMonetary</p>
+    </p>
+   
+
+    <!-- Table to display inventory purchases -->
+    <!--(Troeslen & Japikse, 2021)-->
+    <table class="table">
+        <thead>
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.goodsInventory)</th>
+                <th>@Html.DisplayNameFor(model => model.date)</th>
+                <th>@Html.DisplayNameFor(model => model.kg)</th>
+                <th>@Html.DisplayNameFor(model => model.purchaseAmount)</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(modelItem => item.goodsInventory)</td>
+                    <td>@Html.DisplayFor(modelItem => item.date)</td>
+                    <td>@Html.DisplayFor(modelItem => item.kg)</td>
+                    <td>R @Html.DisplayFor(modelItem => item.purchaseAmount)</td>
+                    <td>
+                        <a class="btn-link" asp-controller="Inventory" asp-action="InventoryDetails" asp-route-id="@item.inventoryID">Details</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</body>

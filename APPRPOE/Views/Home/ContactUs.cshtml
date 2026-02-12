@@ -1,0 +1,234 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        /*(W3Schools,2023)*/
+        /* Hiding navbar */
+        .navbar {
+            visibility: hidden;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        /*(W3Schools,2023)*/
+        /* Style the navigation menu */
+        .topnav {
+            width: 100%;
+            background-color: #BD22B0;
+            overflow: auto;
+        }
+            /*(W3Schools,2023)*/
+            /* Navigation links */
+        
+        /*(W3Schools,2023)*/
+        /* Navigation links */
+        .topnav a {
+            float: left;
+            padding: 10px;
+            color: white;
+            text-decoration: none;
+            font-size: 17px;
+            width: 16.60%; /* Four equal-width links. If you have two links, use 50%, and 33.33% for three links, etc.. */
+            text-align: center; /* If you want the text to be centered */
+        }
+
+            /* Add a background color on mouse-over */
+            .topnav a:hover {
+                background-color: #FFB703;
+                padding: 11px;
+            }
+
+
+                /* Style the current/active link */
+                .topnav a.active {
+                    background-color: #04AA6D;
+                }
+        /*(W3Schools,2023)*/
+        /* Adjust the size of the icon using FontAwesome classes */
+        .dropbtn .fa-user {
+            font-size: 24px; /* Adjust the size as needed */
+            cursor: pointer; /* Add cursor pointer to indicate it's clickable */
+        }
+
+        /* Center the logo */
+        .logo-container {
+            text-align: center;
+            margin-top: 20px; /* Adjust the margin as needed for vertical positioning */
+        }
+
+        .logo {
+            width: 400px; /* Adjust the width and height as needed for your logo */
+            height: 250px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #FFB703;
+        }
+
+        .item {
+            display: flex;
+            justify-content: flex-start; /* Move the image to the left of the paragraph */
+        }
+        /*(W3Schools,2023)*/
+        .featured-image {
+            flex: 1;
+            padding: 0 80px; /* Adjust the padding as needed */
+        }
+
+            .featured-image img {
+                width: 120%; /* Enlarge the image to 120% */
+                height: auto; /* Allow the height to adjust proportionally */
+            }
+
+        .description {
+            flex: 2;
+            padding: 0 10px; /* Adjust the padding as needed */
+        }
+
+            .description p {
+                text-align: justify;
+                text-justify: inter-word;
+                color: black;
+            }
+
+        h3 {
+            color: #BD22B0;
+        }
+        /*(W3Schools,2023)*/
+        /* Add a class to style the "Admin" text */
+        .admin-text {
+            display: none; /* Initially hide the text */
+            position: absolute;
+            top: 5px; /* Adjust the positioning as needed */
+            left: 90%;
+            transform: translateX(-50%);
+            background-color: #BD22B0;
+            color: white;
+            padding: 10px;
+            border-radius: 3px;
+            font-size: 15px;
+            text-align: right;
+            z-index: 1; /* Ensure the text appears above the icon */
+        }
+        /*(W3Schools,2023)*/
+        /* Show the "Admin" text on hover */
+        .dropbtn:hover .admin-text {
+            display: block;
+            padding: 12px;
+        }
+        /* Center the Facebook and Email logos */
+        .center {
+            display: flex;
+            justify-content: center;
+        }
+
+        .column {
+            text-align: center;
+        }
+
+            /* Reduce spacing around icons */
+            .column img {
+                width: 5%;
+                margin: 0; /* Remove any margin */
+            }
+        /*(W3Schools,2023)*/
+        footer {
+            background-color: #FFB703;
+            color: black;
+            padding: 5px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- Centered logo above the navigation bar -->
+    <!--( Canva,2023)-->
+    <div class="logo-container">
+        <img src="~/images/logoAPPR.png" alt="Logo" class="logo">
+    </div>
+
+    <div class="text-center">
+        <!-- Navigation bar with links to other pages -->
+        <nav class="topnav" id="myTopnav">
+            <a asp-controller="Home" asp-action="Index">Home</a>
+            <a asp-controller="Home" asp-action="AboutUs">About Us</a>
+            <a asp-controller="Home" asp-action="Gallery">Gallery</a>
+            <a asp-controller="Home" asp-action="MoreInfo">More Info</a>
+            <a asp-controller="Home" asp-action="ContactUs">Contact Us</a>
+
+            <div class="dropdown">
+                <!-- Make the icon a link to the registration page with hover effect -->
+                <a asp-controller="Admin" asp-action="AdminLogin" class="dropbtn">
+                    <i class="fas fa-user" style="color: white;">
+                        <span class="admin-text">Admin</span>
+                    </i>
+                </a>
+            </div>
+        </nav>
+    </div>
+    <br />
+
+    <h1><u><b>Contact Us</b></u></h1>
+    <br />
+    <!--(W3Schools,2023)-->
+    <p style="text-align: justify;">
+        At The Disaster Alleviation Foundation, we believe that by collaborating together,
+        we can truly make a positive impact.
+    </p>
+
+    <p style="text-align: justify;color:#BD22B0;"><b><u>Please do not hesitate to contact us through any of the means provided below:</u></b></p>
+
+    <p style="text-align: justify">
+        <b>Address:</b> Unit 2, All Rand Office Park, 64 Hill Street, Ferndale, JHB, South Africa.<br>
+        <a href="mailto:kitadavids@gmail.com" target="_blank">
+            <i class="far fa-envelope" style="color: #FFB703;"></i> <!-- Email Icon -->
+            kitadavids@gmail.com
+        </a>
+        <br />
+         <a href="https://www.facebook.com" target="_blank">
+            <i class="fab fa-facebook" style="color: #FFB703;"></i> <!-- Facebook Icon -->
+            Facebook
+        </a><br>
+        <a href="tel:0730842331" target="_blank">
+            <i class="fas fa-phone" style="color: #FFB703;"></i> <!-- Cell Phone Icon -->
+            0730842331
+        </a>
+    </p>
+   
+    <br />
+    <br />
+    <!--(W3Schools,2023)-->
+
+    <p style="text-align: justify;">
+        The Disaster Alleviation Foundation believes in the strength of unity. When we combine our
+        resources and efforts, we can achieve remarkable results and provide support during crises.We invite you to be part of our
+        collective impact at The Disaster Alleviation Foundation. Together,
+        we can bring about meaningful change and improve the lives of those affected by disasters
+    </p>
+    <br>
+    <!--(W3Schools,2023)-->
+
+    <p style="text-align: justify;"> Below is a embedded map of where we a located:</p>
+
+
+    <br>
+
+    <!-- Embed map -->
+    <div class="container" style="width: 80%; margin: 0 auto;">
+        <iframe class="responsive-iframe"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3583.225997843671!2d27.986575079562222!3d-26.091540400446707!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1e9574ed983eb791%3A0xadd5a0b69eade397!2s64%20Hill%20St%2C%20Ferndale%2C%20Randburg%2C%202194!5e0!3m2!1sen!2sza!4v1693667046847!5m2!1sen!2sza"
+                width="100%" height="450" style="border: 0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+
+    <br />
+    <footer>
+      
+        <p style="text-align: center">2023, DAF. All rights reserved.</p>
+    </footer>
+</body>
+</html>

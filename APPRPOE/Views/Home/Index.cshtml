@@ -1,0 +1,210 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        /*(W3Schools,2023)*/
+        /* Hiding navbar */
+        .navbar {
+            visibility: hidden;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        /*(W3Schools,2023)*/
+        /* Style the navigation menu */
+        .topnav {
+            width: 100%;
+            background-color: #BD22B0;
+            overflow: auto;
+        }
+         /*(W3Schools,2023)*/
+        /* Navigation links */
+        
+        /*(W3Schools,2023)*/
+        /* Navigation links */
+        .topnav a {
+            float: left;
+            padding: 10px;
+            color: white;
+            text-decoration: none;
+            font-size: 17px;
+            width: 16.60%; /* Four equal-width links. If you have two links, use 50%, and 33.33% for three links, etc.. */
+            text-align: center; /* If you want the text to be centered */
+        }
+
+            /* Add a background color on mouse-over */
+            .topnav a:hover {
+                background-color: #FFB703;
+                padding: 11px;
+            }
+
+
+        /* Style the current/active link */
+        .topnav a.active {
+            background-color: #04AA6D;
+        }
+        /*(W3Schools,2023)*/
+        /* Adjust the size of the icon using FontAwesome classes */
+        .dropbtn .fa-user {
+            font-size: 24px; /* Adjust the size as needed */
+            cursor: pointer; /* Add cursor pointer to indicate it's clickable */
+        }
+        /*(W3Schools,2023)*/
+        /* Center the logo */
+        .logo-container {
+            text-align: center;
+            margin-top: 20px; /* Adjust the margin as needed for vertical positioning */
+        }
+
+        .logo {
+            width: 400px; /* Adjust the width and height as needed for your logo */
+            height: 250px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #FFB703;
+        }
+
+        .item {
+            display: flex;
+            justify-content: flex-start; /* Move the image to the left of the paragraph */
+        }
+        /*(W3Schools,2023)*/
+        .featured-image {
+            flex: 1;
+            padding: 0 80px; /* Adjust the padding as needed */
+        }
+
+        .featured-image img {
+            width: 120%; /* Enlarge the image to 120% */
+            height: auto; /* Allow the height to adjust proportionally */
+        }
+        /*(W3Schools,2023)*/
+        .description {
+            flex: 2;
+            padding: 0 10px; /* Adjust the padding as needed */
+        }
+
+        .description p {
+            text-align: justify;
+            text-justify: inter-word;
+            color: black;
+        }
+
+        h3 {
+            color: #BD22B0;
+        }
+        /*(W3Schools,2023)*/
+         /* Add a class to style the "Admin" text */
+    .admin-text {
+        display: none; /* Initially hide the text */
+        position: absolute;
+        top: 5px; /* Adjust the positioning as needed */
+        left: 90%;
+        transform: translateX(-50%);
+        background-color: #BD22B0;
+        color: white;
+        padding: 10px;
+        border-radius: 3px;
+        font-size: 15px;
+        text-align:right;
+        z-index: 1; /* Ensure the text appears above the icon */
+    }
+
+    /* Show the "Admin" text on hover */
+    .dropbtn:hover .admin-text {
+        display: block;
+            padding: 12px;
+    }
+
+         /* Center the Facebook and Email logos */
+        .center {
+            display: flex;
+            justify-content: center;
+        }
+
+        .column {
+            text-align: center;
+        }
+
+        /* Reduce spacing around icons */
+        .column img {
+            width: 5%;
+            margin: 0; /* Remove any margin */
+        }
+         footer {
+            background-color: #FFB703;
+            color: black;
+            padding: 5px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<!-- Centered logo above the navigation bar -->
+<div class="logo-container">
+<!--( Canva,2023)-->
+    <img src="~/images/logoAPPR.png" alt="Logo" class="logo">
+</div>
+
+<div class="text-center">
+    <!-- Navigation bar with links to other pages -->
+    <nav class="topnav" id="myTopnav">
+        <a asp-controller="Home" asp-action="Index">Home</a>
+        <a asp-controller="Home" asp-action="AboutUs">About Us</a>
+        <a asp-controller="Home" asp-action="Gallery">Gallery</a>
+            <a asp-controller="Home" asp-action="MoreInfo">More Info</a>
+        <a asp-controller="Home" asp-action="ContactUs">Contact Us</a>
+        
+        <div class="dropdown">
+            <!-- Make the icon a link to the registration page with hover effect -->
+            <a asp-controller="Admin" asp-action="AdminLogin" class="dropbtn">
+                <i class="fas fa-user" style="color: white;">
+                    <span class="admin-text">Admin</span>
+                </i>
+            </a>
+        </div>
+    </nav>
+</div>
+<br />
+
+<h1><u><b>Home</b></u></h1>
+<br><br>
+    <!--(W3Schools,2023)-->
+
+
+<div class="item">
+    <div class="featured-image">
+            <img src="Images/Charitywork.webp" alt="Charitywork"><!--(Third sector.2018)-->
+    </div>
+    <div class="description">
+        <div>
+            <h3><b>Welcome to the Disaster Alleviation Foundation!</b></h3>
+            <br/>
+            <p>In a world where disasters can strike unexpectedly, The Disaster Alleviation Foundation
+                stands as a beacon of hope and resilience. Our unwavering mission is to provide practical aid and support during times of crisis,
+                offering a helping hand to those who need it most. With the generous support of individuals and organizations like you, we've been 
+                able to make a significant impact in disaster-stricken communities around the globe. We are driven by the belief that together, we
+                can bring relief, rebuild lives, and restore hope to those facing unimaginable challenges. Explore our website to learn more about our 
+                initiatives, projects, and how you can join us in making a positive difference. Thank you for being a part of our journey to create a 
+                brighter future for all.</p>
+
+                <p><b><i>Our Mission:</i></b><i> To provide practical aid and hope during times of crisis.</i></p>
+        </div>
+    </div>
+</div>
+<br/>
+
+ <footer>
+        
+        <p style="text-align: center">2023, DAF. All rights reserved.</p>
+
+    </footer>
+
+</body>
+</html>
